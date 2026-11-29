@@ -1038,20 +1038,43 @@
     tick();
   })();
 
-  /* cookie tab — appears quietly after the intro, remembers the choice */
+  /* cookie bar: full-width bar along the bottom with one big "Accept"; "View preferences" opens per-category toggles.
+     Choices saved as drvn-consent = yes | analytics | marketing | no (head scripts only fire the Pixel/ads tags on "yes"). */
   (() => {
     const el = $('#consent'); if (!el) return;
     let saved = null; try { saved = localStorage.getItem('drvn-consent'); } catch (e) {}
+    const apply = v => {
+      const ads = (v === 'yes' || v === 'marketing') ? 'granted' : 'denied', an = (v === 'yes' || v === 'analytics') ? 'granted' : 'denied';
+      if (window.fbq) fbq('consent', ads === 'granted' ? 'grant' : 'revoke');
+      if (typeof gtag === 'function') gtag('consent', 'update', { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: an });
+    };
+    if (saved === 'analytics' || saved === 'marketing') apply(saved);
     if (saved) return;
+    el.className = 'consent cbar'; el.setAttribute('aria-label', 'Cookie consent');
+    el.innerHTML = `<div class="cbar__main">
+        <p class="cbar__txt">We use cookies and similar technologies to store and/or access device information, so we can measure how the site is used and show you relevant ads. Not consenting, or withdrawing consent, may affect some features. <a href="/privacy">Privacy policy</a></p>
+        <div class="cbar__btns"><button type="button" class="cbar__yes" data-c="yes">Accept</button><button type="button" class="cbar__prefs" data-c="prefs">View preferences</button></div>
+      </div>
+      <div class="cbar__panel" hidden>
+        <label class="cbar__row"><span><b>Essential</b><small>Keeps the site working. Always on.</small></span><input type="checkbox" checked disabled></label>
+        <label class="cbar__row"><span><b>Analytics</b><small>Anonymous stats on which pages are visited.</small></span><input type="checkbox" id="cbAn"></label>
+        <label class="cbar__row"><span><b>Marketing</b><small>Measures our Meta and Google ads and shows relevant ads.</small></span><input type="checkbox" id="cbMk"></label>
+        <div class="cbar__btns"><button type="button" class="cbar__yes" data-c="yes">Accept all</button><button type="button" class="cbar__prefs" data-c="save">Save preferences</button></div>
+      </div>`;
     el.hidden = false;
-    setTimeout(() => el.classList.add('is-on'), root.classList.contains('intro') ? 3000 : 800);
-    el.addEventListener('click', e => {
-      const b = e.target.closest('[data-consent]'); if (!b) return;
-      try { localStorage.setItem('drvn-consent', b.dataset.consent); } catch (er) {}
-      window.dispatchEvent(new CustomEvent('drvn:consent', { detail: b.dataset.consent }));
-      if (window.fbq) fbq('consent', b.dataset.consent === 'yes' ? 'grant' : 'revoke');   // Meta Pixel only tracks once cookies are accepted
-      if (typeof gtag === 'function') { const v = b.dataset.consent === 'yes' ? 'granted' : 'denied'; gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v }); }   // Google tag too
+    setTimeout(() => el.classList.add('is-on'), 600);
+    const done = v => {
+      try { localStorage.setItem('drvn-consent', v); } catch (er) {}
+      window.dispatchEvent(new CustomEvent('drvn:consent', { detail: v }));
+      apply(v);
       el.classList.remove('is-on'); setTimeout(() => el.remove(), 600);
+    };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      const c = b.dataset.c;
+      if (c === 'yes') return done('yes');
+      if (c === 'prefs') { $('.cbar__panel', el).hidden = false; $('.cbar__main .cbar__btns', el).hidden = true; return; }
+      if (c === 'save') { const an = $('#cbAn', el).checked, mk = $('#cbMk', el).checked; return done(mk && an ? 'yes' : mk ? 'marketing' : an ? 'analytics' : 'no'); }
     });
   })();
 
