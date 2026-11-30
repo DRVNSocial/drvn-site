@@ -58,10 +58,13 @@
 
     // bots: filled the hidden field, or submitted faster than a person could type. Pretend it worked, save nothing.
     if (d.get('company_url') || Date.now() - opened < 3000) { showThanks(first); return; }
+    const eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
     const payload = {
       name: d.get('name'), role: d.get('role'), business: d.get('business'), website: d.get('website'),
       industry: d.get('industry'), budget: d.get('budget'), email: em, phone: d.get('phone'),
-      services, message: d.get('message'), consent: !!d.get('consent'), page: location.href, hp: d.get('company_url') || ''
+      services, message: d.get('message'), consent: !!d.get('consent'), page: location.href, hp: d.get('company_url') || '',
+      // for Meta's Conversions API (sent from the Sheet script): one shared ID so the browser pixel and the server count this lead once
+      eid: eventId, ua: navigator.userAgent, fbp: (document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/) || [])[1] || ''
     };
     setBusy(true);
     try {
@@ -69,7 +72,7 @@
       const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'not saved');
-      if (window.fbq) fbq('track', 'Lead');
+      if (window.fbq) fbq('track', 'Lead', {}, { eventID: eventId });
       if (typeof gtag === 'function') { gtag('event', 'conversion', {send_to: 'AW-11467728870/sj3gCMiN8bEdEObPntwq'}); gtag('config', 'G-N9BXJ3H8LM', { send_page_view: false }); gtag('event', 'generate_lead', { send_to: 'G-N9BXJ3H8LM', form_id: 'cform', services: services.join(', ') }); }   // only once the enquiry is definitely saved
       showThanks(first);
     } catch (x) {
