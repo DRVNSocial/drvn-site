@@ -52,6 +52,38 @@ fbq('track', 'PageView');
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11467728870"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-11467728870');</script>
 <!-- End Google tag -->
+<style>
+.ptrust{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px;margin-top:26px}
+.ptrust__logos{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ptrust__logos img{height:24px;width:auto;opacity:.7;display:block}
+.contact__info{position:static}
+.cnext{padding:20px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.03)}
+.cnext ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;counter-reset:n}
+.cnext li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;counter-increment:n}
+.cnext li::before{content:counter(n);grid-row:span 2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:13px}
+.cnext b{font-size:15px;font-weight:600}
+.cnext span{font-size:14px;color:rgba(255,255,255,.65);line-height:1.45}
+.cquote{margin:0;padding:20px;border:1px solid rgba(255,255,255,.16);border-radius:18px}
+.cquote blockquote{margin:10px 0 12px;font-size:16px;line-height:1.5}
+.cquote figcaption{font-size:13px;color:rgba(255,255,255,.6)}
+.cquote figcaption b{color:#fff;font-weight:600}
+.cwork{padding:0 0 clamp(80px,10vw,140px)}
+.cwork .pj-h{margin:10px 0 clamp(28px,3vw,44px)}
+.cwork__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cwork__t{display:grid;gap:6px;align-content:start;color:inherit;text-decoration:none}
+.cwork__img{position:relative;display:block;aspect-ratio:4/5;border-radius:18px;background:#151515 center/cover;overflow:hidden;margin-bottom:8px;transition:transform .6s var(--ease-out,ease)}
+.cwork__img img{position:absolute;left:16px;top:16px;height:26px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
+.cwork__t:hover .cwork__img{transform:scale(1.02)}
+.cwork__m b{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(26px,2.4vw,38px);line-height:.9}
+.cwork__m small{margin-left:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.cwork__n{font-weight:600;font-size:15px}
+.cwork__l{font-size:14px;color:rgba(255,255,255,.62)}
+.cwork__svc{margin:clamp(30px,4vw,50px) 0 0;max-width:760px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.75)}
+.cwork__svc a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+.cwork__all{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cwork__all svg{width:14px;height:14px}
+@media (max-width:900px){.cwork__g{grid-template-columns:1fr 1fr;gap:22px 14px}.cwork__m small{display:block;margin:4px 0 0}.ptrust{margin-top:18px;gap:12px}.ptrust__logos{gap:16px;flex-wrap:nowrap;overflow:hidden}.ptrust__logos img{height:20px}.ptrust__logos li:nth-child(n+6){display:none}}
+</style>
 </head>
 <body class="is-page">
 <div class="topbar"><a href="tel:+442920676677">02920 676 677</a><span aria-hidden="true">·</span><a href="mailto:hello@drvn.social">hello@drvn.social</a></div>
@@ -105,13 +137,30 @@ fbq('track', 'PageView');
   <div class="wrap">
     <p class="eyebrow">Start a project</p>
     <h1 class="h-xl h-xl--page glow-title" data-reveal aria-label="Let's talk."><span class="line"><span class="split">Let's talk.</span></span></h1>
-    <p class="section-head__lede" data-reveal>Tell us a bit about your business and what you're after, and we'll come back to you to <strong>book a call</strong>. No hard sell, just a conversation about what would actually move the needle.</p>
+    <p class="section-head__lede" data-reveal>Video, social and ads for businesses across Wales and the South West. We film it, edit it, post it and put the ads behind it. Tell us what you're after and we'll come back to you to <strong>book a call</strong>.</p>
+    <div class="ptrust" data-reveal>
+      <a class="testi__rating" href="https://www.google.com/maps?cid=7904571897652885978" target="_blank" rel="noopener" data-cursor="Google"><b>5.0</b><span class="tq__stars" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span>17 Google reviews ↗</span></a>
+      <ul class="ptrust__logos" aria-label="Some of our clients"><li><img src="assets/img/clients/david-spear.png" alt="David Spear Commercial Vehicles" loading="lazy" decoding="async"></li><li><img src="assets/img/clients/welsh-government.png" alt="Welsh Government" loading="lazy" decoding="async"></li><li><img src="assets/img/clients/apollo.png" alt="Apollo Teaching Services" loading="lazy" decoding="async"></li><li><img src="assets/img/clients/tred-2036.png" alt="Tred 2036" loading="lazy" decoding="async"></li><li><img src="assets/img/clients/laffan-dental.png" alt="Laffan Dental Care" loading="lazy" decoding="async"></li><li><img src="assets/img/clients/bridgend-ravens.png" alt="Bridgend Ravens" loading="lazy" decoding="async"></li><li><img src="assets/img/clients/wps-performance.png" alt="WPS Performance" loading="lazy" decoding="async"></li><li><img src="assets/img/clients/cryocube.png" alt="CryoCube" loading="lazy" decoding="async"></li></ul>
+    </div>
   </div>
 </section>
 
 <section class="contact">
   <div class="wrap contact__in">
     <aside class="contact__info" data-reveal>
+      <div class="cnext">
+        <p class="footer__k">What happens next</p>
+        <ol>
+          <li><b>We get back to you</b><span>Within one working day, by phone or email.</span></li>
+          <li><b>A quick chat</b><span>20 minutes on your business, your goals and what you've tried.</span></li>
+          <li><b>A plan and a price</b><span>What we'd do and what it costs. No obligation, no hard sell.</span></li>
+        </ol>
+      </div>
+      <figure class="cquote">
+        <span class="tq__stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <blockquote>“I needed results from social media, I spoke to DRVN and 3 days later my engagement went through the roof. This brought more customers through the door.”</blockquote>
+        <figcaption><b>Dan Spain</b> · Google review</figcaption>
+      </figure>
       <a class="contact__item contact__item--link" href="mailto:hello@drvn.social" data-cursor="Email"><span class="footer__k">Email us</span><b>hello@drvn.social</b><span class="contact__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
       <a class="contact__item contact__item--link" href="tel:+442920676677" data-cursor="Call"><span class="footer__k">Call us</span><b>+44 (0) 2920 676 677</b><span class="contact__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
       <a class="contact__item contact__item--link contact__item--addr" href="https://www.google.com/maps/search/?api=1&amp;query=DRVN.social+The+Innovation+Centre+Ebbw+Vale+NP23+8XA&amp;query_place_id=ChIJa8cWp1snbkgR2rkivUKusm0" target="_blank" rel="noopener" data-cursor="Map"><span class="footer__k">Find us</span><address>DRVN.social<br>The Innovation Centre<br>Ebbw Vale<br>NP23 8XA</address><span class="contact__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
@@ -163,6 +212,20 @@ fbq('track', 'PageView');
         <p>We'll be in touch shortly to book a call. In the meantime, have a look at <a href="/work">our work</a>.</p>
       </div>
     </form>
+  </div>
+</section>
+
+<section class="cwork">
+  <div class="wrap">
+    <p class="eyebrow">Some of our work</p>
+    <h2 class="pj-h">Results, not<br>just reach.</h2>
+    <div class="cwork__g">
+      <a class="cwork__t" href="/work-david-spear" data-cursor="View"><span class="cwork__img" style="background-image:url(assets/img/work/david-spear.jpg);background-position:58.8% 58.7%"><img src="assets/img/clients/david-spear.png" alt="" loading="lazy"></span><span class="cwork__m"><b>1,600+</b><small>Leads</small></span><span class="cwork__n">David Spear Commercial Vehicles</span><span class="cwork__l">Podcast and YouTube, backed by paid</span></a>
+      <a class="cwork__t" href="/work-cryocube" data-cursor="View"><span class="cwork__img" style="background-image:url(assets/img/work/cryocube.jpg);background-position:53.6% 49.4%"><img src="assets/img/clients/cryocube.png" alt="" loading="lazy"></span><span class="cwork__m"><b>890+</b><small>Enquiries</small></span><span class="cwork__n">CryoCube</span><span class="cwork__l">Paid social for hyperbaric chamber hire</span></a>
+      <a class="cwork__t" href="/work-apollo-teaching" data-cursor="View"><span class="cwork__img" style="background-image:url(assets/img/work/apollo.jpg);background-position:48.2% 18.7%"><img src="assets/img/clients/apollo.png" alt="" loading="lazy"></span><span class="cwork__m"><b>870+</b><small>Recruitment leads</small></span><span class="cwork__n">Apollo Teaching Services</span><span class="cwork__l">Day-in-the-life series for recruitment</span></a>
+      <a class="cwork__t" href="/work-welsh-government" data-cursor="View"><span class="cwork__img" style="background-image:url(assets/img/work/welsh-government.jpg);background-position:38% 75.7%"><img src="assets/img/clients/welsh-government.png" alt="" loading="lazy"></span><span class="cwork__m"><b>&lt;7</b><small>Day turnaround</small></span><span class="cwork__n">Welsh Government</span><span class="cwork__l">Recruitment film, shot and edited in a week</span></a>
+    </div>
+    <p class="cwork__svc">We do <a href="/social-media-management">social media management</a>, <a href="/paid-social-advertising">paid social</a>, <a href="/video-production-south-wales">video production</a>, <a href="/youtube-podcast-production">YouTube &amp; podcasts</a>, <a href="/google-ads-management">Google Ads</a> and <a href="/seo-aio">SEO</a>. <a class="cwork__all" href="/work">See all our work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></p>
   </div>
 </section>
 
