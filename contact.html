@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=50">
+<link rel="stylesheet" href="assets/css/style.css?v=51">
 <link rel="stylesheet" href="assets/css/game.css?v=1">
 <script>document.documentElement.classList.add('page-contact');</script>
 <!-- Meta Pixel Code -->
@@ -122,33 +122,20 @@ fbq('track', 'PageView');
     <div class="cform__head"><p class="eyebrow">The form</p><h2 class="pj-h">Give us the<br>lowdown.</h2></div>
     <form class="cform" id="cform" novalidate>
       <fieldset>
-        <legend data-reveal>About you</legend>
+        <legend data-reveal>Your details</legend>
         <div class="cform__row">
           <label class="field" data-reveal><span>Your name *</span><input type="text" name="name" autocomplete="name" required></label>
-          <label class="field" data-reveal><span>Job title</span><input type="text" name="role" autocomplete="organization-title"></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend data-reveal>Your business</legend>
-        <div class="cform__row">
           <label class="field" data-reveal><span>Business name *</span><input type="text" name="business" autocomplete="organization" required></label>
-          <label class="field" data-reveal><span>Website or social handle</span><input type="text" name="website" placeholder="drvn.social or @drvn.social"></label>
         </div>
-        <div class="cform__row">
-          <label class="field" data-reveal><span>Industry</span><select name="industry"><option value="">Choose one</option><option>Automotive</option><option>Fitness</option><option>Lifestyle</option><option>Tech</option><option>Travel</option><option>Education</option><option>Healthcare</option><option>Public sector</option><option>Other</option></select></label>
-          <label class="field" data-reveal><span>Monthly budget</span><select name="budget"><option value="">Choose one</option><option>Under £2,500</option><option>£2,500 – £5,000</option><option>£5,000 – £10,000</option><option>£10,000+</option><option>Not sure yet</option></select></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend data-reveal>How can we reach you?</legend>
         <div class="cform__row">
           <label class="field" data-reveal><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
           <label class="field" data-reveal><span>Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
         </div>
+        <label class="field field--full" data-reveal><span>Website or social handle</span><input type="text" name="website" placeholder="drvn.social or @drvn.social"></label>
       </fieldset>
-      <fieldset>
-        <legend data-reveal>What are you interested in?</legend>
-        <div class="svcs" data-reveal>
+      <details class="cform__more">
+        <summary>What are you interested in? <em>(optional)</em></summary>
+        <div class="svcs">
           <label class="svc"><input type="checkbox" name="services" value="Strategy & content planning"><span>Strategy &amp; content planning</span></label>
           <label class="svc"><input type="checkbox" name="services" value="Brand films"><span>Brand films</span></label>
           <label class="svc"><input type="checkbox" name="services" value="YouTube series"><span>YouTube series</span></label>
@@ -164,11 +151,8 @@ fbq('track', 'PageView');
           <label class="svc"><input type="checkbox" name="services" value="SEO & AIO"><span>SEO &amp; AIO</span></label>
           <label class="svc"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend data-reveal>Anything else?</legend>
-        <label class="field field--full"><span>Tell us about the project</span><textarea name="message" rows="5" placeholder="Goals, timings, what you've tried so far..."></textarea></label>
-      </fieldset>
+      </details>
+      <label class="field field--full"><span>What do you need help with? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="Goals, timings, what you've tried so far..."></textarea></label>
       <label class="cform__consent" data-reveal><input type="checkbox" name="consent" required><span>I'm happy for DRVN Social to use these details to get back to me, and for a scrambled (hashed) copy to be shared with Meta to measure our ads. See our <a href="/privacy">privacy policy</a>.</span></label>
       <div class="cform__foot">
         <button type="submit" class="btn btn--light btn--big" data-reveal>Send enquiry</button>
@@ -224,8 +208,7 @@ fbq('track', 'PageView');
   </div>
 </div>
 <script src="assets/js/main.js?v=29"></script>
-<script src="assets/js/contact.js?v=8"></script>
-<script src="/assets/js/glass.js?v=1" defer></script>
+<script src="assets/js/contact.js?v=9"></script>
 <script src="assets/js/game.js?v=1" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ca549551b8e342c3bbfd6facbc01f719"}'></script>
 </body>
