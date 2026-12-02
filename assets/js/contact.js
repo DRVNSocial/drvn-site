@@ -7,6 +7,8 @@
   const err = document.getElementById('cformErr'), btn = f.querySelector('[type=submit]');
   const thanks = document.getElementById('cthanks'), thanksName = document.getElementById('cthanksName');
   const opened = Date.now();
+  // wording typical of people selling to us rather than buying (keep in step with PITCH_RE in the Sheet's Apps Script)
+  const PITCH = /white[\s-]?label|outsourc|backlink|guest post|\bseo services\b|first page of google|own the domain|domain name|qualified (meetings|appointments|calls)|meetings in your first|for agencies|agency owners|b2b growth|growth engine|cold (email|outreach)|appointment setting|offshore|virtual assistants?\b|app development services|book(ing)? (more )?meetings for you/i;
   // spam trap: a field people never see, which bots fill in
   const hp = document.createElement('div'); hp.className = 'cform__hp'; hp.setAttribute('aria-hidden', 'true');
   hp.innerHTML = '<label>Leave this empty<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label>';
@@ -59,12 +61,15 @@
     // bots: filled the hidden field, or submitted faster than a person could type. Pretend it worked, save nothing.
     if (d.get('company_url') || Date.now() - opened < 3000) { showThanks(first); return; }
     const eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+    // sales pitches (agencies, domain sellers, outsourcers...) still reach the Sheet, but aren't counted as leads by the ads,
+    // so Meta and Google don't learn to find more of them
+    const pitch = PITCH.test([d.get('message'), d.get('business'), d.get('website')].join(' '));
     const payload = {
       name: d.get('name'), role: d.get('role'), business: d.get('business'), website: d.get('website'),
       industry: d.get('industry'), budget: d.get('budget'), email: em, phone: d.get('phone'),
       services, message: d.get('message'), consent: !!d.get('consent'), page: location.href, hp: d.get('company_url') || '',
       // for Meta's Conversions API (sent from the Sheet script): one shared ID so the browser pixel and the server count this lead once
-      eid: eventId, ua: navigator.userAgent, fbp: (document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/) || [])[1] || ''
+      eid: eventId, pitch, ua: navigator.userAgent, fbp: (document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/) || [])[1] || ''
     };
     setBusy(true);
     try {
@@ -72,8 +77,8 @@
       const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'not saved');
-      if (window.fbq) fbq('track', 'Lead', {}, { eventID: eventId });
-      if (typeof gtag === 'function') { gtag('event', 'conversion', {send_to: 'AW-11467728870/sj3gCMiN8bEdEObPntwq'}); gtag('config', 'G-N9BXJ3H8LM', { send_page_view: false }); gtag('event', 'generate_lead', { send_to: 'G-N9BXJ3H8LM', form_id: 'cform', services: services.join(', ') }); }   // only once the enquiry is definitely saved
+      if (window.fbq && !pitch) fbq('track', 'Lead', {}, { eventID: eventId });
+      if (typeof gtag === 'function' && !pitch) { gtag('event', 'conversion', {send_to: 'AW-11467728870/sj3gCMiN8bEdEObPntwq'}); gtag('config', 'G-N9BXJ3H8LM', { send_page_view: false }); gtag('event', 'generate_lead', { send_to: 'G-N9BXJ3H8LM', form_id: 'cform', services: services.join(', ') }); }   // only once the enquiry is definitely saved
       showThanks(first);
     } catch (x) {
       err.innerHTML = 'Sorry, that didn’t send. Please try again, or email us at <a href="mailto:hello@drvn.social">hello@drvn.social</a>.';
