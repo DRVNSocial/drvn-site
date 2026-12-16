@@ -35,6 +35,8 @@
     if (f.classList.contains('is-busy')) return;
     const d = new FormData(f), miss = [];
     if (!d.get('name')?.trim()) miss.push('your name');
+    if (!d.get('business')?.trim()) miss.push('your business name');
+    if (!d.get('budget')) miss.push('your monthly budget');
     const em = d.get('email')?.trim(); if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) miss.push('a valid email');
     if (!d.get('consent')) miss.push('consent to be contacted');
     f.querySelectorAll('[required]').forEach(i => i.closest('.field, .cform__consent')?.classList.toggle('is-bad', i.type === 'checkbox' ? !i.checked : !i.value.trim()));
@@ -45,7 +47,7 @@
     // where they first landed this visit (keeps fbclid / gclid / utm when they reach this page via a case study)
     let land = ''; try { land = sessionStorage.getItem('drvn-land') || ''; } catch (x) {}
     const page = land && land !== location.href ? location.href + ' | landed: ' + land : location.href;
-    const business = d.get('business')?.trim() || 'Not given';
+    const business = d.get('business')?.trim();
 
     if (!ENDPOINT) {   // not connected to the Sheet yet: hand over to the visitor's email app, as before
       if (window.fbq) fbq('track', 'Lead');
