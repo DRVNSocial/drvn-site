@@ -174,11 +174,35 @@ fbq('track', 'PageView');
         <legend data-reveal>Your details</legend>
         <div class="cform__row">
           <label class="field" data-reveal><span>Your name *</span><input type="text" name="name" autocomplete="name" required></label>
-          <label class="field" data-reveal><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="field" data-reveal><span>Business name *</span><input type="text" name="business" autocomplete="organization" required></label>
         </div>
-        <label class="field field--full" data-reveal><span>Phone <em>(optional)</em></span><input type="tel" name="phone" autocomplete="tel"></label>
+        <div class="cform__row">
+          <label class="field" data-reveal><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="field" data-reveal><span>Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <label class="field field--full" data-reveal><span>Monthly marketing budget *</span><select name="budget" required><option value="">Choose one</option><option>£2,500 – £5,000 per month</option><option>£5,000 – £7,500 per month</option><option>£7,500 – £10,000 per month</option><option>£10,000 – £15,000 per month</option><option>£15,000 – £20,000 per month</option><option>£20,000 – £25,000 per month</option><option>£25,000+ per month</option></select></label>
+        <label class="field field--full" data-reveal><span>Website or social handle</span><input type="text" name="website" placeholder="drvn.social or @drvn.social"></label>
       </fieldset>
-      <label class="field field--full"><span>Tell us about your business and what you need</span><textarea name="message" rows="4" placeholder="Your business, your goals, timings, what you've tried so far..."></textarea></label>
+      <details class="cform__more">
+        <summary>What are you interested in? <em>(optional)</em></summary>
+        <div class="svcs">
+          <label class="svc"><input type="checkbox" name="services" value="Strategy & content planning"><span>Strategy &amp; content planning</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Brand films"><span>Brand films</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="YouTube series"><span>YouTube series</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Podcast production"><span>Podcast production</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Short-form & social content"><span>Short-form &amp; social content</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Paid social & ads"><span>Paid social &amp; ads</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Photography"><span>Photography</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Account management"><span>Account management</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Community management"><span>Community management</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Brand identity"><span>Brand identity</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Websites & landing pages"><span>Websites &amp; landing pages</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Google Ads"><span>Google Ads</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="SEO & AIO"><span>SEO &amp; AIO</span></label>
+          <label class="svc"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </details>
+      <label class="field field--full"><span>What do you need help with? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="Goals, timings, what you've tried so far..."></textarea></label>
       <label class="cform__consent" data-reveal><input type="checkbox" name="consent" required><span>I'm happy for DRVN Social to use these details to get back to me, and for a scrambled (hashed) copy to be shared with Meta to measure our ads. See our <a href="/privacy">privacy policy</a>.</span></label>
       <div class="cform__foot">
         <button type="submit" class="btn btn--light btn--big" data-reveal>Send enquiry</button>
@@ -248,7 +272,7 @@ fbq('track', 'PageView');
   </div>
 </div>
 <script src="assets/js/main.js?v=30"></script>
-<script src="assets/js/contact.js?v=10"></script>
+<script src="assets/js/contact.js?v=11"></script>
 <script src="assets/js/game.js?v=1" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ca549551b8e342c3bbfd6facbc01f719"}'></script>
 </body>
