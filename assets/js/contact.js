@@ -36,10 +36,11 @@
     const d = new FormData(f), miss = [];
     if (!d.get('name')?.trim()) miss.push('your name');
     if (!d.get('business')?.trim()) miss.push('your business name');
-    if (!d.get('budget')) miss.push('your monthly budget');
+    if (!d.get('budget')) miss.push('your monthly investment');
     const em = d.get('email')?.trim(); if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) miss.push('a valid email');
     if (!d.get('consent')) miss.push('consent to be contacted');
-    f.querySelectorAll('[required]').forEach(i => i.closest('.field, .cform__consent')?.classList.toggle('is-bad', i.type === 'checkbox' ? !i.checked : !i.value.trim()));
+    f.querySelector('.bfield')?.classList.toggle('is-bad', !d.get('budget'));
+    f.querySelectorAll('[required]').forEach(i => i.closest('.field, .cform__consent')?.classList.toggle('is-bad', i.type === 'radio' ? false : i.type === 'checkbox' ? !i.checked : !i.value.trim()));
     if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.hidden = false; return; }
     err.hidden = true;
     const first = String(d.get('name')).trim().split(/\s+/)[0];
@@ -55,7 +56,7 @@
       const lines = [
         `Name: ${d.get('name')}${d.get('role') ? ' (' + d.get('role') + ')' : ''}`,
         `Business: ${d.get('business')}`, d.get('website') && `Website/social: ${d.get('website')}`,
-        d.get('industry') && `Industry: ${d.get('industry')}`, d.get('budget') && `Monthly budget: ${d.get('budget')}`,
+        d.get('industry') && `Industry: ${d.get('industry')}`, d.get('budget') && `Monthly investment: ${d.get('budget')}`,
         `Email: ${em}`, d.get('phone') && `Phone: ${d.get('phone')}`,
         services.length && `Interested in: ${services.join(', ')}`, '', d.get('message') || ''
       ].filter(x => x !== false && x !== null && x !== undefined && x !== '' || x === '');
@@ -91,5 +92,6 @@
     } finally { setBusy(false); }
   });
   f.addEventListener('input', e => e.target.closest('.is-bad')?.classList.remove('is-bad'));
+  f.addEventListener('change', e => e.target.closest('.is-bad')?.classList.remove('is-bad'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && thanks && !thanks.hidden) location.href = '/'; });
 })();
