@@ -1,3 +1,5 @@
+/* remember where this visit started (ad click IDs / utm tags), so an enquiry made a few pages later still shows its source */
+try { if (/[?&](fbclid|gclid|gbraid|wbraid|utm_[a-z]+)=/.test(location.search) && !sessionStorage.getItem('drvn-land')) sessionStorage.setItem('drvn-land', location.href); } catch (e) {}
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => c ? [...c.querySelectorAll(s)] : [];

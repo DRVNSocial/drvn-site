@@ -35,7 +35,6 @@
     if (f.classList.contains('is-busy')) return;
     const d = new FormData(f), miss = [];
     if (!d.get('name')?.trim()) miss.push('your name');
-    if (!d.get('business')?.trim()) miss.push('your business name');
     const em = d.get('email')?.trim(); if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) miss.push('a valid email');
     if (!d.get('consent')) miss.push('consent to be contacted');
     f.querySelectorAll('[required]').forEach(i => i.closest('.field, .cform__consent')?.classList.toggle('is-bad', i.type === 'checkbox' ? !i.checked : !i.value.trim()));
@@ -43,6 +42,10 @@
     err.hidden = true;
     const first = String(d.get('name')).trim().split(/\s+/)[0];
     const services = d.getAll('services');
+    // where they first landed this visit (keeps fbclid / gclid / utm when they reach this page via a case study)
+    let land = ''; try { land = sessionStorage.getItem('drvn-land') || ''; } catch (x) {}
+    const page = land && land !== location.href ? location.href + ' | landed: ' + land : location.href;
+    const business = d.get('business')?.trim() || 'Not given';
 
     if (!ENDPOINT) {   // not connected to the Sheet yet: hand over to the visitor's email app, as before
       if (window.fbq) fbq('track', 'Lead');
@@ -54,7 +57,7 @@
         `Email: ${em}`, d.get('phone') && `Phone: ${d.get('phone')}`,
         services.length && `Interested in: ${services.join(', ')}`, '', d.get('message') || ''
       ].filter(x => x !== false && x !== null && x !== undefined && x !== '' || x === '');
-      location.href = `mailto:hello@drvn.social?subject=${encodeURIComponent('New enquiry: ' + d.get('business'))}&body=${encodeURIComponent(lines.join('\n'))}`;
+      location.href = `mailto:hello@drvn.social?subject=${encodeURIComponent('New enquiry: ' + (d.get('business') || d.get('name')))}&body=${encodeURIComponent(lines.join('\n'))}`;
       showThanks(first); return;
     }
 
@@ -63,11 +66,11 @@
     const eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
     // sales pitches (agencies, domain sellers, outsourcers...) still reach the Sheet, but aren't counted as leads by the ads,
     // so Meta and Google don't learn to find more of them
-    const pitch = PITCH.test([d.get('message'), d.get('business'), d.get('website')].join(' '));
+    const pitch = PITCH.test([d.get('message'), d.get('website')].join(' '));
     const payload = {
-      name: d.get('name'), role: d.get('role'), business: d.get('business'), website: d.get('website'),
+      name: d.get('name'), role: d.get('role'), business, website: d.get('website'),
       industry: d.get('industry'), budget: d.get('budget'), email: em, phone: d.get('phone'),
-      services, message: d.get('message'), consent: !!d.get('consent'), page: location.href, hp: d.get('company_url') || '',
+      services, message: d.get('message'), consent: !!d.get('consent'), page, hp: d.get('company_url') || '',
       // for Meta's Conversions API (sent from the Sheet script): one shared ID so the browser pixel and the server count this lead once
       eid: eventId, pitch, ua: navigator.userAgent, fbp: (document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/) || [])[1] || ''
     };
