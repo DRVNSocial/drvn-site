@@ -39,7 +39,7 @@
     if (!d.get('budget')) miss.push('your monthly investment');
     const em = d.get('email')?.trim(); if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) miss.push('a valid email');
     if (!d.get('consent')) miss.push('consent to be contacted');
-    f.querySelector('.bfield')?.classList.toggle('is-bad', !d.get('budget'));
+    const bf = f.querySelector('.bfield'); if (bf) { bf.classList.toggle('is-bad', !d.get('budget')); if (!d.get('budget')) bf.open = true; }
     f.querySelectorAll('[required]').forEach(i => i.closest('.field, .cform__consent')?.classList.toggle('is-bad', i.type === 'radio' ? false : i.type === 'checkbox' ? !i.checked : !i.value.trim()));
     if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.hidden = false; return; }
     err.hidden = true;
@@ -93,5 +93,7 @@
   });
   f.addEventListener('input', e => e.target.closest('.is-bad')?.classList.remove('is-bad'));
   f.addEventListener('change', e => e.target.closest('.is-bad')?.classList.remove('is-bad'));
+  // show the chosen budget on the closed bar
+  f.addEventListener('change', e => { if (e.target.name === 'budget') { const v = f.querySelector('.bfield__v'); if (v) v.textContent = e.target.closest('.svc').textContent.trim(); setTimeout(() => { const bf = f.querySelector('.bfield'); if (bf) bf.open = false; }, 350); } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && thanks && !thanks.hidden) location.href = '/'; });
 })();
