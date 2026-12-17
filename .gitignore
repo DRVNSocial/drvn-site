@@ -5,3 +5,6 @@ _archive/
 Thumbs.db
 .deploy/
 deploy-token.txt
+
+# local helper, not deployed
+Publish site.command

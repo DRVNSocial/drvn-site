@@ -1,0 +1,26 @@
+/* Leaving Webflow: no Webflow badge */
+.w-webflow-badge{display:none!important}
+
+/* --- tred_build additions --- */
+.footer_social{display:flex;gap:1rem;align-items:center}
+.footer_social-link{display:block;width:1.5rem;height:1.5rem;color:inherit;transition:opacity .2s}
+.footer_social-link:hover,.footer_social-link:focus-visible{opacity:.7}
+.footer_social-link svg{width:100%;height:100%}
+.article_video{position:relative;aspect-ratio:16/9;margin:2rem 0;border-radius:1rem;overflow:hidden;background:#000}
+.article_video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.search_component{margin-bottom:2rem}
+.search_input{width:100%;max-width:40rem;padding:1rem 1.5rem;border:2px solid currentColor;border-radius:999px;font:inherit;font-size:1.125rem;background:#fff;color:#1b1b1f}
+.search_input:focus{outline:3px solid #6659e8;outline-offset:2px}
+.board_dialog-video{flex:none;width:min(100%,18rem);aspect-ratio:9/16;height:auto;max-height:none;margin:1.5rem auto 0;border-radius:1rem;overflow:hidden;background:#000}
+.board_dialog-video iframe{display:block;width:100%;height:100%;border:0}
+.board_dialog-content{max-height:90vh;overflow-y:auto}
+.news-card.is-fitted{overflow:hidden}
+.news-card.is-fitted:not(.is-featured-card){grid-template-rows:minmax(0,1fr) auto}
+.news-card.is-fitted .news-card_content{min-height:0;overflow:hidden}
+.news-card.is-fitted .news-card_title{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:var(--title-lines,3);overflow:hidden}
+.news-card.is-fitted .news-card_excerpt{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:var(--excerpt-lines,5);overflow:hidden}
+.logo-roll{transition:transform .6s cubic-bezier(.7,0,.25,1)}
+.logo-roll--down{transition-delay:.06s}
+.navbar_logo-link:hover .logo-roll--up,.navbar_logo-link:focus-visible .logo-roll--up{transform:translateY(-32.4px)}
+.navbar_logo-link:hover .logo-roll--down,.navbar_logo-link:focus-visible .logo-roll--down{transform:translateY(32.4px)}
+@media (prefers-reduced-motion:reduce){.logo-roll{transition:none}.navbar_logo-link:hover .logo-roll{transform:none}}
