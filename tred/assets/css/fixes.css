@@ -26,7 +26,8 @@
 .news-list_item:not(:first-child) .news-card .news-card_excerpt{display:none!important}
 .faq_item{margin-bottom:1rem}
 .w-dyn-item:last-child>.faq_item,.faq_item:last-child{margin-bottom:0}
-.faq_answer{overflow:hidden}
+.faq_answer{overflow:hidden;box-sizing:border-box}
+.faq_item.is-closing .faq_icon{transform:none!important;background-color:var(--_theme---background--tint)!important;color:var(--_theme---text--brand)!important}
 .faq_answer .w-richtext{line-height:1.6}
 .faq_answer .w-richtext p,.faq_answer .w-richtext ul{margin-bottom:.75rem}
 .faq_answer .w-richtext>:last-child{margin-bottom:0}
